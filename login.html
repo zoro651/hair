@@ -1,39 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login</title>
-  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffb703, #fca311);
+    }
+
+    .login-box {
+      background: #fff;
+      width: 320px;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      outline: none;
+      font-size: 14px;
+    }
+
+    input:focus {
+      border-color: #ffb703;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      background: #ffb703;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #fca311;
+    }
+
+    #loginMsg {
+      margin-top: 12px;
+      font-size: 14px;
+    }
+  </style>
 </head>
 <body>
 
-<header class="navbar">
-  <div class="logo">Face & Hair Care</div>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="products.html">Products</a>
-    <a href="tips.html">Care Tips</a>
-    <a href="donation.html">Hair Donation</a>
-    <a href="login.html" class="active">Login</a>
-  </nav>
-</header>
-
-<section class="container">
-  <h2 class="page-title">User Login</h2>
-
-  <div class="card">
-    <input type="email" id="email" placeholder="Enter Email" />
-    <input type="password" id="password" placeholder="Enter Password" />
-    <button class="btn" onclick="login()">Login</button>
+  <div class="login-box">
+    <h2>User Login</h2>
+    <input type="email" id="email" placeholder="Enter Email">
+    <input type="password" id="password" placeholder="Enter Password">
+    <button onclick="login()">Login</button>
     <p id="loginMsg"></p>
   </div>
-</section>
 
-<footer>
-  <p>© 2026 Face & Hair Care Platform</p>
-</footer>
+  <script>
+    function login() {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const msg = document.getElementById("loginMsg");
 
-<script src="js/script.js"></script>
+      // Dummy users
+      const users = [
+        { email: "user@gmail.com", password: "123456" },
+        { email: "admin@gmail.com", password: "admin123" }
+      ];
+
+      const validUser = users.find(u => u.email === email && u.password === password);
+
+      if (validUser) {
+        msg.style.color = "green";
+        msg.innerText = "Login successful! Redirecting...";
+
+        // Redirect to products page
+        setTimeout(() => {
+          window.location.href = "products.html";
+        }, 1000);
+      } else {
+        msg.style.color = "red";
+        msg.innerText = "Invalid email or password!";
+      }
+    }
+  </script>
+
 </body>
 </html>
