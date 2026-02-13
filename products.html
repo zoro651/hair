@@ -34,44 +34,57 @@
 </footer>
 
 <script>
-  // ✅ Online JSON (dummy products)
-  // You can replace this URL with your own JSONBin/GitHub JSON later
-  const jsonURL = "https://raw.githubusercontent.com/typicode/demo/master/db.json";
+  // ✅ Products with Real Images
+  const products = [
+    { 
+      name: "Aloe Vera Face Wash", 
+      price: "₹199", 
+      image: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=400&h=300&fit=crop" 
+    },
+    { 
+      name: "Herbal Hair Oil", 
+      price: "₹299", 
+      image: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=400&h=300&fit=crop" 
+    },
+    { 
+      name: "Vitamin C Serum", 
+      price: "₹499", 
+      image: "https://images.unsplash.com/photo-1556229010-6c3f2c9ca519?w=400&h=300&fit=crop" 
+    },
+    { 
+      name: "Anti-Dandruff Shampoo", 
+      price: "₹249", 
+      image: "https://images.unsplash.com/photo-1599599810694-b5ac4dd94b73?w=400&h=300&fit=crop" 
+    },
+    { 
+      name: "Moisturizing Cream", 
+      price: "₹179", 
+      image: "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=400&h=300&fit=crop" 
+    },
+    { 
+      name: "Hair Conditioner", 
+      price: "₹219", 
+      image: "https://images.unsplash.com/photo-1596462502278-af3efdc991db?w=400&h=300&fit=crop" 
+    }
+  ];
 
-  fetch(jsonURL)
-    .then(res => res.json())
-    .then(data => {
-      // Convert demo JSON into product-like data
-      const products = [
-        { name: "Aloe Vera Face Wash", price: "₹199", image: "https://via.placeholder.com/300x200?text=Face+Wash" },
-        { name: "Herbal Hair Oil", price: "₹299", image: "https://via.placeholder.com/300x200?text=Hair+Oil" },
-        { name: "Vitamin C Serum", price: "₹499", image: "https://via.placeholder.com/300x200?text=Serum" },
-        { name: "Anti-Dandruff Shampoo", price: "₹249", image: "https://via.placeholder.com/300x200?text=Shampoo" },
-        { name: "Moisturizing Cream", price: "₹179", image: "https://via.placeholder.com/300x200?text=Cream" },
-        { name: "Hair Conditioner", price: "₹219", image: "https://via.placeholder.com/300x200?text=Conditioner" }
-      ];
+  const productList = document.getElementById("productList");
 
-      const productList = document.getElementById("productList");
+  products.forEach(p => {
+    const card = document.createElement("div");
+    card.className = "bg-white rounded-xl shadow-md p-4 hover:shadow-xl transition";
 
-      products.forEach(p => {
-        const card = document.createElement("div");
-        card.className = "bg-white rounded-xl shadow-md p-4 hover:shadow-xl transition";
+    card.innerHTML = `
+      <img src="${p.image}" alt="${p.name}" class="rounded-lg mb-3 w-full h-40 object-cover">
+      <h3 class="font-semibold text-lg">${p.name}</h3>
+      <p class="text-pink-600 font-bold mt-1">${p.price}</p>
+      <button class="mt-3 w-full bg-pink-500 text-white py-2 rounded-lg hover:bg-pink-600">
+        Buy Now
+      </button>
+    `;
 
-        card.innerHTML = `
-          <img src="${p.image}" class="rounded-lg mb-3 w-full h-40 object-cover">
-          <h3 class="font-semibold text-lg">${p.name}</h3>
-          <p class="text-pink-600 font-bold mt-1">${p.price}</p>
-          <button class="mt-3 w-full bg-pink-500 text-white py-2 rounded-lg hover:bg-pink-600">
-            Buy Now
-          </button>
-        `;
-
-        productList.appendChild(card);
-      });
-    })
-    .catch(err => {
-      console.error("Error loading products:", err);
-    });
+    productList.appendChild(card);
+  });
 </script>
 
 </body>
